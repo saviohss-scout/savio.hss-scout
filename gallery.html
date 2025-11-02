@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery | Savio HSS Devagiri Scouts</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #f7f9ff;
+      color: #222;
+    }
+
+    /* 💙 Header */
+    header {
+      background: linear-gradient(135deg, #305CDE, #3E6BFF);
+      color: #fff;
+      padding: 20px 0;
+      position: sticky;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      animation: slideDown 1s ease;
+    }
+
+    @keyframes slideDown {
+      from {transform: translateY(-100%); opacity: 0;}
+      to {transform: translateY(0); opacity: 1;}
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 5%;
+    }
+
+    nav h1 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 25px;
+      list-style: none;
+    }
+
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #ffd700;
+      transform: scale(1.1);
+    }
+
+    /* 🖼️ Gallery Header */
+    .gallery-header {
+      text-align: center;
+      padding: 70px 10% 20px;
+      animation: fadeIn 1.2s ease;
+    }
+
+    .gallery-header h2 {
+      font-size: 2.6rem;
+      color: #305CDE;
+      margin-bottom: 15px;
+    }
+
+    .gallery-header p {
+      font-size: 1.1rem;
+      color: #444;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    /* 🏕️ Gallery Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+      padding: 50px 10%;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+      transition: all 0.4s ease;
+      cursor: pointer;
+      background: #fff;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 15px 15px 0 0;
+      transition: all 0.4s ease;
+    }
+
+    .gallery-item:hover img {
+      filter: brightness(0.85);
+      transform: scale(1.05);
+    }
+
+    /* Caption & Date */
+    .caption {
+      padding: 12px;
+      text-align: center;
+      color: #333;
+    }
+
+    .caption h4 {
+      font-size: 1.1rem;
+      color: #305CDE;
+      margin-bottom: 5px;
+    }
+
+    .caption p {
+      font-size: 0.95rem;
+      color: #666;
+    }
+
+    /* ⚜️ Quick Section */
+    .quick-section {
+      background: #305CDE;
+      color: #fff;
+      text-align: center;
+      padding: 60px 10%;
+      margin-top: 60px;
+      animation: fadeIn 1s ease;
+    }
+
+    .quick-section h3 {
+      font-size: 1.9rem;
+      color: #ffd700;
+      margin-bottom: 25px;
+    }
+
+    .quick-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      color: #305CDE;
+      margin: 10px;
+      padding: 12px 25px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .quick-links a img {
+      width: 22px;
+      height: 22px;
+      margin-right: 8px;
+      border-radius: 5px;
+    }
+
+    .quick-links a:hover {
+      background: #ffd700;
+      color: #1e40b8;
+      transform: translateY(-3px);
+    }
+
+    /* 🧭 Footer */
+    footer {
+      background: #1e40b8;
+      color: #fff;
+      text-align: center;
+      padding: 35px 10%;
+    }
+
+    footer a {
+      color: #ffd700;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    footer a:hover {
+      color: #fff;
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        flex-direction: column;
+        background: rgba(0,0,0,0.95);
+        position: absolute;
+        top: 70px;
+        left: -100%;
+        width: 100%;
+        text-align: center;
+        transition: 0.4s;
+      }
+      nav ul.active { left: 0; }
+      .quick-links a {
+        display: block;
+        margin: 12px auto;
+        width: 70%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <h1>Savio Scouts</h1>
+      <ul id="menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="gallery.html" style="color:#ffd700;">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="gallery-header">
+    <h2>Scout Moments Gallery</h2>
+    <p>Every frame captures teamwork, courage, and the true spirit of scouting.</p>
+  </section>
+
+  <section class="gallery-grid">
+    <div class="gallery-item">
+      <img src="1.jpg" alt="Scout Activity 1">
+      <div class="caption">
+        <h4>Founder’s Day</h4>
+        <p>November 7, 2025</p>
+      </div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="2.jpg" alt="Scout Activity 2">
+      <div class="caption">
+        <h4>Environment Day</h4>
+        <p>June 5, 2025</p>
+      </div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="3.jpg" alt="Scout Activity 3">
+      <div class="caption">
+        <h4>Community Service</h4>
+        <p>August 15, 2025</p>
+      </div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="4.jpg" alt="Scout Activity 4">
+      <div class="caption">
+        <h4>Campfire Night</h4>
+        <p>December 18, 2024</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="quick-section">
+    <h3>Quick Links</h3>
+    <div class="quick-links">
+      <a href="https://www.instagram.com/savio.scout/" target="_blank">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram Logo">Instagram
+      </a>
+      <a href="about.html">⚜️ About Us</a>
+      <a href="contact.html">📧 Contact</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Savio HSS Devagiri Scouts | Designed with 💙 by the Scouts Team</p>
+    <p><a href="https://www.instagram.com/savio.scout/" target="_blank">Follow us on Instagram</a></p>
+  </footer>
+
+  <script>
+    const navMenu = document.getElementById('menu');
+    document.addEventListener('click', e => {
+      if (e.target.closest('h1')) navMenu.classList.toggle('active');
+    });
+  </script>
+</body>
+</html>
